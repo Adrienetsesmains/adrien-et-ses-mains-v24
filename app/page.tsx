@@ -393,6 +393,37 @@ const PACKS_PRESTATIONS_V26: Array<{
     ]
   },
   {
+    "id": "PACK-SOL-CARRELAGE-RENOVATION",
+    "nom": "Rénovation d’un sol carrelé",
+    "famille": "Revêtements intérieurs",
+    "description": "Protections, dépose, évacuation, ragréage, pose du carrelage, joints et nettoyage. Renseigner les surfaces réelles par étape. Ajouter les plinthes carrelées si prévues. Fournitures à chiffrer séparément.",
+    "lignes": [
+      ["PEINT-PROT", 1],
+      ["CAR-DEPOSE", 1],
+      ["DEB-DECHETTERIE", 1],
+      ["SOL-RAGREAGE", 1],
+      ["CAR-SOL", 1],
+      ["CAR-JOINT", 1],
+      ["NET-FIN-CHANTIER", 1],
+    ],
+  },
+  {
+    "id": "PACK-FAIENCE-MURALE-RENOVATION",
+    "nom": "Rénovation d’une faïence murale",
+    "famille": "Revêtements intérieurs",
+    "description": "Protections, dépose, évacuation, préparation du mur, pose de la faïence, joints et nettoyage. Renseigner séparément les surfaces déposées et posées. Ajuster ou retirer le joint silicone selon le chantier. Fournitures à chiffrer séparément.",
+    "lignes": [
+      ["PEINT-PROT", 1],
+      ["CAR-DEPOSE", 1],
+      ["DEB-DECHETTERIE", 1],
+      ["CAR-PREP", 1],
+      ["CAR-FAIENCE", 1],
+      ["CAR-JOINT", 1],
+      ["CAR-SILICONE", 1],
+      ["NET-FIN-CHANTIER", 1],
+    ],
+  },
+  {
     "id": "PACK-CUISINE-SIMPLE-REMPLACEMENT",
     "nom": "Remplacement d’une cuisine simple",
     "famille": "Équipements intérieurs",
