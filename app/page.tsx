@@ -5842,6 +5842,9 @@ if (type === "facture" && !numeroFacture) {
 
   let page = 1;
   let y = 0;
+  const devisCompact = type === "devis";
+  const hautPageSuite = devisCompact ? 25 : 35;
+  const limiteTableau = devisCompact ? 270 : 250;
 
   const enteteTableau = () => {
     doc.setFillColor(20, 57, 72);
@@ -6212,9 +6215,11 @@ lignesDevisPDF.forEach(([designationBrute, montant], index) => {
   // Mesurer avec la police réellement utilisée, puis avancer d'un interligne explicite.
   // Aucun tableau de lignes n'est dessiné avec l'interligne implicite de jsPDF.
   const tailleTitre = estSupplement ? 9.5 : 10;
-  const interligneTitre = 4.3;
+  const interligneTitre = devisCompact ? 3.9 : 4.3;
   const tailleDetail = precisionsSituation ? 9 : 8;
-  const interligneDetail = precisionsSituation ? 3.9 : 3.6;
+  const interligneDetail = precisionsSituation ? 3.9 : devisCompact ? 3.2 : 3.6;
+  const espaceAvantDetails = devisCompact ? 1.2 : 2;
+  const espaceApresLigne = devisCompact ? 2.8 : 4;
   doc.setFont("helvetica", "bold");
   doc.setFontSize(tailleTitre);
   const designationCoupe: string[] = doc.splitTextToSize(designationBrute, 145);
@@ -6226,15 +6231,15 @@ lignesDevisPDF.forEach(([designationBrute, montant], index) => {
     paragraphe ? doc.splitTextToSize(paragraphe, precisionsSituation ? 174 : 169) : [""]
   ) : [];
   const hauteur = (estSupplement ? 9 : 0) + designationCoupe.length * interligneTitre +
-    (detailCoupe.length ? 2 + detailCoupe.length * interligneDetail : 0) + 4;
-  const debutPageTableau = 35 + 10.8;
+    (detailCoupe.length ? espaceAvantDetails + detailCoupe.length * interligneDetail : 0) + espaceApresLigne;
+  const debutPageTableau = hautPageSuite + 10.8;
   const nouvellePageLigne = () => {
-    doc.addPage(); page += 1; y = 35; enteteTableau();
+    doc.addPage(); page += 1; y = hautPageSuite; enteteTableau();
   };
-  if (y + hauteur > 250 && y > debutPageTableau + 0.1) nouvellePageLigne();
+  if (y + hauteur > limiteTableau && y > debutPageTableau + 0.1) nouvellePageLigne();
 
   if (estSupplement) {
-    if (y + 9 + interligneTitre > 250) nouvellePageLigne();
+    if (y + 9 + interligneTitre > limiteTableau) nouvellePageLigne();
     doc.setFillColor(238, 244, 245);
     doc.roundedRect(15, y, 45, 5.2, 1.3, 1.3, "F");
     doc.setFont("helvetica", "normal"); doc.setFontSize(7);
@@ -6243,7 +6248,7 @@ lignesDevisPDF.forEach(([designationBrute, montant], index) => {
     y += 9;
   }
   designationCoupe.forEach((texte, numeroLigne) => {
-    if (y + interligneTitre > 250) nouvellePageLigne();
+    if (y + interligneTitre > limiteTableau) nouvellePageLigne();
     doc.setFont("helvetica", "bold"); doc.setFontSize(tailleTitre); doc.setTextColor(0);
     doc.text(texte, 15, y);
     if (numeroLigne === 0) {
@@ -6253,19 +6258,20 @@ lignesDevisPDF.forEach(([designationBrute, montant], index) => {
     y += interligneTitre;
   });
   if (detailCoupe.length) {
-    y += 2;
+    y += espaceAvantDetails;
     detailCoupe.forEach((texte) => {
-      if (y + interligneDetail > 250) nouvellePageLigne();
+      if (y + interligneDetail > limiteTableau) nouvellePageLigne();
       doc.setFont("helvetica", "normal"); doc.setFontSize(tailleDetail);
-      doc.setTextColor(precisionsSituation ? 55 : 120);
+      doc.setTextColor(precisionsSituation ? 55 : devisCompact ? 95 : 120);
       if (texte) doc.text(texte, precisionsSituation ? 15 : 20, y);
       y += interligneDetail;
     });
   }
   // Séparateur après le dernier texte, puis marge avant la prochaine désignation.
   doc.setDrawColor(230);
-  doc.line(15, y + 0.5, 195, y + 0.5);
-  y += 4;
+  const ySeparateur = y + (devisCompact ? -0.5 : 0.5);
+  doc.line(15, ySeparateur, 195, ySeparateur);
+  y += espaceApresLigne;
 });
 
 // ================= BLOC TOTAL MIS EN VALEUR =================
@@ -6273,7 +6279,7 @@ lignesDevisPDF.forEach(([designationBrute, montant], index) => {
 if (y + 37 > 250) {
   doc.addPage();
   page += 1;
-  y = 35;
+  y = hautPageSuite;
 }
 
 const formatEuroPDF = (valeur: number) => {
@@ -6425,15 +6431,14 @@ if (type === "devis" && commentaireFournituresPDF) {
       return texte ? doc.splitTextToSize(texte, 164) : [""];
     });
 
-  const hauteurCommentaireFournitures = Math.max(
-    25,
-    18 + Math.max(1, lignesFournituresCommentaire.length) * 4.2
-  );
+  const interligneFournitures = 3.5;
+  const hauteurCommentaireFournitures = 14 +
+    Math.max(1, lignesFournituresCommentaire.length) * interligneFournitures;
 
   if (y + hauteurCommentaireFournitures > limiteBasseContenu) {
     doc.addPage();
     page += 1;
-    y = 35;
+    y = hautPageSuite;
   }
 
   doc.setFillColor(248, 244, 236);
@@ -6443,17 +6448,19 @@ if (type === "devis" && commentaireFournituresPDF) {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
   doc.setTextColor(52, 63, 79);
-  doc.text("INFORMATION FOURNITURES", 23, y + 8);
+  doc.text("INFORMATION FOURNITURES", 23, y + 6);
 
   doc.setDrawColor(190, 145, 55);
-  doc.line(23, y + 11, 64, y + 11);
+  doc.line(23, y + 8, 64, y + 8);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
   doc.setTextColor(45, 45, 45);
-  doc.text(lignesFournituresCommentaire, 23, y + 18);
+  lignesFournituresCommentaire.forEach((ligne: string, index: number) => {
+    if (ligne) doc.text(ligne, 23, y + 12 + index * interligneFournitures);
+  });
 
-  y += hauteurCommentaireFournitures + 8;
+  y += hauteurCommentaireFournitures + 4;
 }
 
 // ================= CONDITIONS ET SIGNATURE =================
@@ -6466,10 +6473,13 @@ const conditions = preparerListePDF(conditionsGeneralesDevis).map((ligne) =>
 );
 const conditionsPropresChantier = preparerListePDF(conditionsChantier);
 
+const largeurTexteConditions = devisCompact ? 108 : 105;
+const interligneConditions = devisCompact ? 3.2 : 3.3;
+const espaceEntreConditions = devisCompact ? 0.9 : 1.2;
 const hauteurListeConditions = (liste: string[]) =>
   liste.reduce((hauteur, ligne) => {
-    const coupe = doc.splitTextToSize(ligne, 105);
-    return hauteur + coupe.length * 3.3 + 1.2;
+    const coupe = doc.splitTextToSize(ligne, largeurTexteConditions);
+    return hauteur + coupe.length * interligneConditions + espaceEntreConditions;
   }, 0);
 
 // Cadre fortement compacté par défaut, toujours extensible automatiquement.
@@ -6485,7 +6495,7 @@ const hauteurConditions = Math.max(
 if (y + hauteurConditions > limiteBasseContenu) {
   doc.addPage();
   page += 1;
-  y = 35;
+  y = hautPageSuite;
 }
 
 
@@ -6513,9 +6523,13 @@ conditions.forEach((ligne) => {
   doc.line(21.2, cy - 1.5, 22, cy - 0.3);
   doc.line(22, cy - 0.3, 23.3, cy - 3);
 
-  const coupe = doc.splitTextToSize(ligne, 105);
-  doc.text(coupe, 28, cy);
-  cy += coupe.length * 3.3 + 1.2;
+  const coupe: string[] = doc.splitTextToSize(ligne, largeurTexteConditions);
+  if (devisCompact) {
+    coupe.forEach((texte, index) => doc.text(texte, 28, cy + index * interligneConditions));
+  } else {
+    doc.text(coupe, 28, cy);
+  }
+  cy += coupe.length * interligneConditions + espaceEntreConditions;
 });
 
 if (conditionsPropresChantier.length > 0) {
@@ -6536,9 +6550,13 @@ if (conditionsPropresChantier.length > 0) {
     doc.line(21.2, cy - 1.5, 22, cy - 0.3);
     doc.line(22, cy - 0.3, 23.3, cy - 3);
 
-    const coupe = doc.splitTextToSize(ligne, 105);
-    doc.text(coupe, 28, cy);
-    cy += coupe.length * 3.3 + 1.2;
+    const coupe: string[] = doc.splitTextToSize(ligne, largeurTexteConditions);
+    if (devisCompact) {
+      coupe.forEach((texte, index) => doc.text(texte, 28, cy + index * interligneConditions));
+    } else {
+      doc.text(coupe, 28, cy);
+    }
+    cy += coupe.length * interligneConditions + espaceEntreConditions;
   });
 }
 
