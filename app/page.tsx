@@ -5844,7 +5844,8 @@ if (type === "facture" && !numeroFacture) {
   let y = 0;
   const devisCompact = type === "devis";
   const hautPageSuite = devisCompact ? 25 : 35;
-  const limiteTableau = devisCompact ? 270 : 250;
+  // Les pages du tableau portent seulement le numero de page en pied.
+  const limiteTableau = devisCompact ? 278 : 250;
 
   const enteteTableau = () => {
     doc.setFillColor(20, 57, 72);
@@ -6219,7 +6220,7 @@ lignesDevisPDF.forEach(([designationBrute, montant], index) => {
   const tailleDetail = precisionsSituation ? 9 : 8;
   const interligneDetail = precisionsSituation ? 3.9 : devisCompact ? 3.2 : 3.6;
   const espaceAvantDetails = devisCompact ? 1.2 : 2;
-  const espaceApresLigne = devisCompact ? 2.8 : 4;
+  const espaceApresLigne = devisCompact ? 2.5 : 4;
   doc.setFont("helvetica", "bold");
   doc.setFontSize(tailleTitre);
   const designationCoupe: string[] = doc.splitTextToSize(designationBrute, 145);
