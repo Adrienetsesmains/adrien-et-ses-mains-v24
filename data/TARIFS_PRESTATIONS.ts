@@ -1155,6 +1155,24 @@ p("CAR-SILICONE",
 "joint"]
 }),
 
+p(
+  "CAR-SILICONE-REMPLACEMENT",
+  "Carrelage / Faïence",
+  "Remplacement de joints silicone existants (dépose et pose)",
+  "ml",
+  0.35,
+  [
+    "Dépose des anciens joints silicone et retrait des résidus.",
+    "Nettoyage, dégraissage et préparation des supports avant application.",
+    "Application d’un nouveau joint silicone adapté au support, lissage et nettoyage de finition.",
+  ],
+  {
+    conditions: "Pour des joints apparents et accessibles sur supports sains et stables. Hors démontage d’équipement, réparation du support, reprise de l’étanchéité sous revêtement et fournitures. Respecter le délai de remise en service indiqué par le fabricant. Ne pas cumuler avec une autre prestation couvrant les mêmes joints.",
+    action: "Renseigner la longueur totale des joints remplacés. Adapter le temps selon l’accès et la difficulté de dépose. Compter les fournitures séparément.",
+    tags: ["silicone", "joint", "remplacement", "dépose", "douche", "baignoire", "évier", "vasque", "plan de travail", "crédence"],
+  }
+),
+
 // ================= PLACO =================
 
 p(
@@ -5747,6 +5765,11 @@ const CLASSEMENT_CHANTIER: Record<string, {
     "categorieChantier": "08. Équipements et finitions",
     "sousCategorie": "Plinthes, seuils et joints de finition",
     "ordreCatalogue": 137
+  },
+  "CAR-SILICONE-REMPLACEMENT": {
+    "categorieChantier": "08. Équipements et finitions",
+    "sousCategorie": "Plinthes, seuils et joints de finition",
+    "ordreCatalogue": 137.1
   },
   "BRI-BAL-POSE": {
     "categorieChantier": "08. Équipements et finitions",
