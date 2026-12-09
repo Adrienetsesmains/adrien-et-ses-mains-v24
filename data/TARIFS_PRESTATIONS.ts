@@ -3541,6 +3541,41 @@ tags:
 ["métal",
 "peinture"]
 }),
+p("EXT-METAL-FABRICATION-H", "Extérieur / Métal",
+  "Fabrication sur mesure d’un ouvrage métallique soudé", "h", 1, [
+    "Vérification des cotes, débit et préparation des profilés.",
+    "Assemblage et soudage des cadres, remplissages et supports de quincaillerie prévus au devis.",
+    "Ébavurage et contrôle des dimensions et de l’équerrage."
+  ], {
+    conditions: "Pour ouvrage non structurel. Dimensions, sections, remplissage, procédé de soudage et quincaillerie à préciser au devis. Hors peinture, pose et fournitures sauf mention au devis.",
+    action: "Saisir les heures estimées de fabrication. Chiffrer les profilés, la quincaillerie et les consommables.",
+    rentabilite: "🟠 Temps à renseigner",
+    tags: ["métallerie", "acier", "soudure", "TIG", "portail", "portillon", "grille", "barrière", "panneau fixe", "temps manuel"]
+  }),
+
+p("EXT-METAL-FINITION-H", "Extérieur / Métal",
+  "Préparation et peinture de protection d’un ouvrage métallique", "h", 1, [
+    "Nettoyage, dégraissage et préparation des surfaces à peindre.",
+    "Application du système anticorrosion et des couches de finition prévues au devis."
+  ], {
+    conditions: "Temps de travail effectif hors séchage. Teinte, préparation, primaire et nombre de couches à préciser au devis. Hors décapage complet, thermolaquage et fournitures sauf mention au devis. Les opérations comprises sur les mêmes surfaces sont comptées une seule fois.",
+    action: "Saisir les heures de préparation et d’application. Tenir compte des barreaux, arêtes et faces accessibles. Chiffrer la peinture séparément.",
+    rentabilite: "🟠 Temps à renseigner",
+    tags: ["métallerie", "acier", "peinture", "anticorrosion", "barreaudage", "portillon", "grille", "volet", "temps manuel"]
+  }),
+
+p("EXT-METAL-POSE-H", "Extérieur / Métal",
+  "Pose et fixation d’un ouvrage métallique", "h", 1, [
+    "Implantation, présentation et ancrage sur les supports existants prévus au devis.",
+    "Mise à niveau, réglage des ouvrants et essai de fermeture lorsque l’ouvrage en comporte.",
+    "Contrôle des fixations et retouches localisées de pose si prévues."
+  ], {
+    conditions: "Pour ouvrage non structurel sur supports existants sains et compatibles. Hors création de massif, reprise de maçonnerie, dépose, motorisation, moyens de levage et fournitures sauf mention au devis.",
+    action: "Saisir les heures estimées de pose. Préciser le support, les ancrages et les réglages au devis. Chiffrer les fixations séparément.",
+    rentabilite: "🟠 Temps à renseigner",
+    tags: ["métallerie", "acier", "pose", "ancrage", "platine", "portail", "portillon", "grille", "barrière", "panneau fixe", "temps manuel"]
+  }),
+
 p("EXT-PERGOLA-ACIER-FAB",
 "Extérieur / Métal",
 "Fabrication d’une structure de pergola en acier",
@@ -5860,6 +5895,21 @@ const CLASSEMENT_CHANTIER: Record<string, {
     "categorieChantier": "09. Aménagements extérieurs et jardin",
     "sousCategorie": "Pergolas et métallerie",
     "ordreCatalogue": 155
+  },
+  "EXT-METAL-FABRICATION-H": {
+    "categorieChantier": "09. Aménagements extérieurs et jardin",
+    "sousCategorie": "Pergolas et métallerie",
+    "ordreCatalogue": 155.1
+  },
+  "EXT-METAL-FINITION-H": {
+    "categorieChantier": "09. Aménagements extérieurs et jardin",
+    "sousCategorie": "Pergolas et métallerie",
+    "ordreCatalogue": 155.2
+  },
+  "EXT-METAL-POSE-H": {
+    "categorieChantier": "09. Aménagements extérieurs et jardin",
+    "sousCategorie": "Pergolas et métallerie",
+    "ordreCatalogue": 155.3
   },
   "EXT-THERMOLAQUAGE-LOG": {
     "categorieChantier": "09. Aménagements extérieurs et jardin",
