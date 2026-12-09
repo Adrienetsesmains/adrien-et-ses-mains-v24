@@ -6478,6 +6478,57 @@ TARIFS_PRESTATIONS_SOURCE.push(
 );
 Object.assign(CLASSEMENT_CHANTIER, {"CHAU-RADIATEUR-ELEC-DEPOSE-REPOSE": {"categorieChantier": "05. Réseaux et équipements techniques", "sousCategorie": "Chauffage électrique", "ordreCatalogue": 52.1}, "CHAU-RADIATEUR-EAU-DEPOSE-REPOSE": {"categorieChantier": "05. Réseaux et équipements techniques", "sousCategorie": "Chauffage : radiateurs à eau", "ordreCatalogue": 52.2}, "MAC-HABILLAGE-NON-STRUCTUREL-DEPOSE": {"categorieChantier": "02. Déposes et démolition", "sousCategorie": "Sanitaires et équipements", "ordreCatalogue": 13.7}, "BRI-MIROIR-ACCESSOIRE-MURAL-DEPOSE": {"categorieChantier": "02. Déposes et démolition", "sousCategorie": "Sanitaires et équipements", "ordreCatalogue": 12.2}});
 
+// Entretien des fermetures et des menuiseries extérieures.
+TARIFS_PRESTATIONS_SOURCE.push(
+  p(
+    "BRI-SERRURE-APPLIQUE-PORTAIL-REMPL",
+    "Bricolage / Menuiserie légère",
+    "Remplacement d’une serrure en applique sur portail ou portillon",
+    "u",
+    1.5,
+    [
+      "Dépose de la serrure existante sur ouvrant accessible et ouvert.",
+      "Pose d’une serrure compatible avec le sens d’ouverture, l’axe et les fixations existantes. Ajustement mineur de la gâche si nécessaire.",
+      "Contrôle de la fermeture et essais du verrouillage."
+    ],
+    {
+      conditions: "Base par serrure mécanique sur support sain. Hors ouverture forcée, soudure, reprise du support métallique, remplacement de la gâche, motorisation et fournitures.",
+      action: "Relever les cotes, le sens d’ouverture et les fixations avant commande. Chiffrer séparément les pièces et une éventuelle reprise du support.",
+      tags: ["serrure", "applique", "portail", "portillon", "gâche", "quincaillerie"]
+    }
+  ),
+  p(
+    "PEINT-BOIS-EXT-LASURE-2C",
+    "Peinture",
+    "Ponçage et lasure de menuiseries extérieures en bois - 2 couches",
+    "m²",
+    0.8,
+    [
+      "Protection des abords, ponçage de préparation et dépoussiérage du bois.",
+      "Application de deux couches de lasure extérieure compatible avec le support, en respectant le séchage entre les couches.",
+      "Retrait des protections et contrôle de la finition."
+    ],
+    {
+      conditions: "Surface réellement traitée, mesurée face par face. Base pour du bois sain, sec et accessible. Temps de travail effectif hors séchage. Hors décapage complet, réparation du bois, dépose et repose des ouvrants et fournitures.",
+      action: "Préciser les faces traitées et ajuster le temps selon les reliefs et l’état du bois. Ne pas recompter le ponçage de préparation sur les mêmes surfaces.",
+      tags: ["bois", "lasure", "ponçage", "porte de garage", "volet", "portail", "extérieur"]
+    }
+  )
+);
+
+Object.assign(CLASSEMENT_CHANTIER, {
+  "BRI-SERRURE-APPLIQUE-PORTAIL-REMPL": {
+    categorieChantier: "11. Entretien, dépannage et interventions globales",
+    sousCategorie: "Portes, fenêtres et quincaillerie",
+    ordreCatalogue: 195.6
+  },
+  "PEINT-BOIS-EXT-LASURE-2C": {
+    categorieChantier: "07. Revêtements et peinture",
+    sousCategorie: "Peinture : bois, portes et volets",
+    ordreCatalogue: 95.2
+  }
+});
+
 export const TARIFS_PRESTATIONS: PrestationTarif[] = TARIFS_PRESTATIONS_SOURCE
   .map((prestation) => ({ ...prestation, ...CLASSEMENT_CHANTIER[prestation.id] }))
   .sort((a, b) => (a.ordreCatalogue ?? 9999) - (b.ordreCatalogue ?? 9999));
